@@ -11,7 +11,9 @@ and Florian's work:
 * Hand-crafted benchmarks to explore interesting corners of the
   theory.
 
-The repository also contains scripts to run and evaluate solvers.
+The repository also contains scripts to run and evaluate
+solvers. Please refer to the [USER MANUAL](USER_MANUAL.md) on how to
+build and run the benchmarks.
 
 # Benchmarks
 

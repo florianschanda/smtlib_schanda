@@ -339,25 +339,23 @@ def build_solver_library():
 
     solvers.append(CVC4_Official_Release("1.8"))
 
-    solvers.append(CVC5_Official_Release("1.3.3"))
-    solvers.append(CVC5_Official_Release("1.3.4"))
+    solvers.append(CVC5_Official_Release("1.5.0"))
     solvers.append(CVC5_Local_Build("main",
                                     "symfpu-1.2.0-dual-license",
                                     False,
-                                    "production"))
+                                    "unrestricted"))
     solvers.append(CVC5_Local_Build("main",
                                     "symfpu-1.2.0-dual-license",
                                     True,
-                                    "production"))
+                                    "unrestricted"))
 
-    solvers.append(BitWuzla_Official_Release("0.8.1"))
-    solvers.append(BitWuzla_Official_Release("0.9.0"))
-    solvers.append(BitWuzla_Official_Release("0.9.1"))
+    solvers.append(BitWuzla_Official_Release("0.11.1"))
 
     solvers.append(Z3_Official_Release("4.16.0"))
+    # TODO: Something changed with install
+    # solvers.append(Z3_Official_Release("5.5.0"))
 
-    solvers.append(MathSAT_Official_Release("5.6.16"))
-    solvers.append(MathSAT_Official_Release("5.6.17"))
+    solvers.append(MathSAT_Official_Release("5.6.20"))
 
     solvers.append(Colibri_1_Official_Release("2026.04"))
 

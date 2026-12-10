@@ -1,10 +1,27 @@
+##############################################################################
+# BENCHMARK SELECTION
+##############################################################################
+
+# This runs just my hand-crafted results
+GROUPS=--group=crafted
+
+# This runs all randomly generated tests
+#GROUPS=--group=fptg_f32 --group=fptg_other_small --group=fptg_other_large
+
+# Comment out all GROUPS to run everything
+
+##############################################################################
+# OTHER CONFIGURATION
+##############################################################################
+
 PYTHON_TARGETS=lib fptg *.py
 THREADS=12
-GROUPS=--group=fptg_f32 --group=fptg_other_small --group=fptg_other_large
-# GROUPS=--group=fptg_f32
-# GROUPS=--group=fptg_other_small
-# GROUPS=
-RUN_CMD=run --threads=$(THREADS) $(GROUPS) --filter-name=rem
+
+##############################################################################
+# MAKEFILE
+##############################################################################
+
+RUN_CMD=run --threads=$(THREADS) $(GROUPS)
 
 .PHONY: style lint results sanity install
 
@@ -30,14 +47,14 @@ clean:
 	rm -f *.json
 
 results: core_results \
-	results.CVC5--1.3.4.json \
+	results.CVC5--main_symfpu-1.2.0-dual-license--mpfr.json \
+	results.MathSAT--5.6.20.json \
+	results.CVC5--1.5.0.json \
 	results.Colibri_2--0.5.json
 
 core_results: install \
 	results.CVC5--main_symfpu-1.2.0-dual-license--no-mpfr.json \
-	results.CVC5--main_symfpu-1.2.0-dual-license--mpfr.json \
-	results.Z3--4.16.0.json \
-	results.MathSAT--5.6.17pre4.json
+	results.Z3--4.16.0.json
 
 results.CVC4--%.json: manifest.json
 	@python3 -m run $(RUN_CMD) cvc4 $*

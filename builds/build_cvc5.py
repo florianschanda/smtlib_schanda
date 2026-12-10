@@ -75,10 +75,20 @@ def clean_checkout(cvc5_version, symfpu_version):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cvc5", default="main")
-    ap.add_argument("--symfpu", default="experimental")
-    ap.add_argument("--build", default="production")
-    ap.add_argument("--mpfr", action="store_true", default=False)
+    ap.add_argument("--cvc5",
+                    default="main",
+                    help = "build this cvc5 branch (default = main)")
+    ap.add_argument("--symfpu",
+                    default="experimental",
+                    help = "build this symfpu branch (default = experimental)")
+    ap.add_argument("--build",
+                    default="unrestricted",
+                    help = "cvc5 build type (default = unrestricted)")
+    ap.add_argument("--mpfr",
+                    action="store_true",
+                    default=False,
+                    help = ("build cvc5 with mpfr constant folding"
+                            " (default = no)"))
 
     options = ap.parse_args()
 
